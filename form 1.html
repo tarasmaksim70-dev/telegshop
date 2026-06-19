@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kiyuo Store</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .tab-active { border-bottom: 2px solid #000; color: #000; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-900 pb-24">
+
+    <!-- Хедер магазину -->
+    <header class="p-4 bg-white shadow-sm sticky top-0 z-50 flex justify-between items-center">
+        <h1 class="text-xl font-black tracking-wider uppercase">Kiyuo Store</h1>
+        <button onclick="toggleAiChat()" class="bg-indigo-600 text-white px-3 py-1.5 rounded-full text-xs font-semibold shadow flex items-center gap-1">
+            🤖 ШІ Асистент
+        </button>
+    </header>
+
+    <!-- Перемикач вкладок (Категорії) -->
+    <div class="flex justify-around bg-white border-b sticky top-[60px] z-40 text-sm text-gray-500">
+        <button id="tab-sneakers" onclick="switchTab('sneakers')" class="py-3 w-1/2 text-center tab-active">Кросівки</button>
+        <button id="tab-hoodies" onclick="switchTab('hoodies')" class="py-3 w-1/2 text-center">Худі</button>
+    </div>
+
+    <!-- КОНТЕНТ: Кросівки -->
+    <main id="content-sneakers" class="p-4 grid grid-cols-2 gap-4">
+        <!-- Позиція 1 -->
+        <div class="bg-white p-3 rounded-2xl shadow-sm border flex flex-col justify-between" onclick="openProductModal('Nike Air Max Red', 4200, 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800', 'Легендарні бігові кросівки з видимим повітряним балоном Air Max у п\'яті. Забезпечують бездоганну амортизацію, легкість та стильний агресивний силует, який пасуватиме до будь-якого стрітвеар луку. Матеріал: преміальний текстиль, сітка для вентиляції та полімерні накладки.')">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400" alt="Nike Air Max Red" class="w-full h-32 object-cover rounded-xl mb-2">
+            <div>
+                <h3 class="font-bold text-sm">Nike Air Max Red</h3>
+                <p class="text-xs text-gray-400 line-clamp-2">Класична модель, максимальний комфорт</p>
+            </div>
+            <div class="flex justify-between items-center mt-2" onclick="event.stopPropagation();">
+                <span class="font-black text-sm text-indigo-600">4,200 ₴</span>
+                <button onclick="addToCart('Nike Air Max Red', 4200)" class="bg-black text-white px-3 py-1 rounded-xl text-xs font-bold">+</button>
+            </div>
+        </div>
+        
+        <!-- Позиція 2 -->
+        <div class="bg-white p-3 rounded-2xl shadow-sm border flex flex-col justify-between" onclick="openProductModal('Air Jordan 1 Black', 5500, 'https://images.unsplash.com/photo-1552346154-21d32810aba3?w=800', 'Безсмертна баскетбольна класика від бренду Jordan. Ця модель у чорно-білому виконанні виготовлена з високоякісної натуральної шкіри з перфорацією на носку для кращого повітрообміну. Гумова підошва містить приховану капсулу Air-Sole для м\'якості при ходьбі.')">
+            <img src="https://images.unsplash.com/photo-1552346154-21d32810aba3?w=400" alt="Air Jordan 1 Black" class="w-full h-32 object-cover rounded-xl mb-2">
+            <div>
+                <h3 class="font-bold text-sm">Air Jordan 1 Black</h3>
+                <p class="text-xs text-gray-400 line-clamp-2">Преміальна шкіра, стильний силует</p>
+            </div>
+            <div class="flex justify-between items-center mt-2" onclick="event.stopPropagation();">
+                <span class="font-black text-sm text-indigo-600">5,500 ₴</span>
+                <button onclick="addToCart('Air Jordan 1 Black', 5500)" class="bg-black text-white px-3 py-1 rounded-xl text-xs font-bold">+</button>
+            </div>
+        </div>
+
+        <!-- Позиція 3 -->
+        <div class="bg-white p-3 rounded-2xl shadow-sm border flex flex-col justify-between" onclick="openProductModal('New Balance 530 Silver', 3900, 'https://images.unsplash.com/photo-1539185441755-769473a23570?w=800', 'Ідеальні кросівки у стилі татового взуття (dad shoes) з кінця 90-х та 2000-х. Модель New Balance 530 поєднує в собі легку дихаючу сітку та сріблясті синтетичні вставки. Фірмова проміжна підошва ABZORB поглинає удари та гарантує комфорт на цілий день.')">
+            <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=400" alt="New Balance 530 Silver" class="w-full h-32 object-cover rounded-xl mb-2">
+            <div>
+                <h3 class="font-bold text-sm">New Balance 530</h3>
+                <p class="text-xs text-gray-400 line-clamp-2">Ретро-раннери, тренд сезону</p>
+            </div>
+            <div class="flex justify-between items-center mt-2" onclick="event.stopPropagation();">
+                <span class="font-black text-sm text-indigo-600">3,900 ₴</span>
+                <button onclick="addToCart('New Balance 530 Silver', 3900)" class="bg-black text-white px-3 py-1 rounded-xl text-xs font-bold">+</button>
+            </div>
+        </div>
+
+        <!-- Позиція 4 -->
+        <div class="bg-white p-3 rounded-2xl shadow-sm border flex flex-col justify-between" onclick="openProductModal('Adidas Forum Low White', 4100, 'https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=800', 'Класичні низькі кросівки від Adidas з фірмовим ремінцем-липучкою на кісточці. Виконані з міцної еко-шкіри білого кольору. Універсальна базова пара, яка пасує як під класичні буткат джинси, так і під широкі нейлонові штани.')">
+            <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400" alt="Adidas Forum Low" class="w-full h-32 object-cover rounded-xl mb-2">
+            <div>
+                <h3 class="font-bold text-sm">Adidas Forum Low</h3>
+                <p class="text-xs text-gray-400 line-clamp-2">Низький профіль, базова ретро-пара</p>
+            </div>
+            <div class="flex justify-between items-center mt-2" onclick="event.stopPropagation();">
+                <span class="font-black text-sm text-indigo-600">4,100 ₴</span>
+                <button onclick="addToCart('Adidas Forum Low White', 4100)" class="bg-black text-white px-3 py-1 rounded-xl text-xs font-bold">+</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- КОНТЕНТ: Худі -->
+    <main id="content-hoodies" class="p-4 grid grid-cols-2 gap-4 hidden">
+        <!-- Позиція 1 -->
+        <div class="bg-white p-3 rounded-2xl shadow-sm border flex flex-col justify-between" onclick="openProductModal('Hoodie Oversize Black', 2100, 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=800', 'Об\'ємне худі насиченого чорного кольору. Виготовлене з важкого преміального футера (трехнитка начос, щільність 420 г/м²). Тримає ідеальну форму оверсайз, має глибокий каптур та містку кишеню-кенгуру. Склад: 85% бавовна, 15% поліестер.')">
+            <img src="https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400" alt="Hoodie Oversize Black" class="w-full h-32 object-cover rounded-xl mb-2">
+            <div>
+                <h3 class="font-bold text-sm">Oversize Black</h3>
+                <p class="text-xs text-gray-400 line-clamp-2">Щільна тканина, ідеальний крій</p>
+            </div>
+            <div class="flex justify-between items-center mt-2" onclick="event.stopPropagation();">
+                <span class="font-black text-sm text-indigo-600">2,100 ₴</span>
+                <button onclick="addToCart('Hoodie Oversize Black', 2100)" class="bg-black text-white px-3 py-1 rounded-xl text-xs font-bold">+</button>
+            </div>
+        </div>
+        
+        <!-- Позиція 2 -->
+        <div class="bg-white p-3 rounded-2xl shadow-sm border flex flex-col justify-between" onclick="openProductModal('Hoodie Minimal Gray', 1950, 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=800', 'Мінімалістичне базове худі меланжевого сірого відтінку. Виконане без зайвих принтів чи логотипів з м\'якого трикотажу преміум якості. Еластичні манжети на рукавах та знизу виробу не розтягуються після прання.')">
+            <img src="https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=400" alt="Hoodie Minimal Gray" class="w-full h-32 object-cover rounded-xl mb-2">
+            <div>
+                <h3 class="font-bold text-sm">Minimal Gray</h3>
+                <p class="text-xs text-gray-400 line-clamp-2">Базовий колір, м\'який трикотаж</p>
+            </div>
+            <div class="flex justify-between items-center mt-2" onclick="event.stopPropagation();">
+                <span class="font-black text-sm text-indigo-600">1,950 ₴</span>
+                <button onclick="addToCart('Hoodie Minimal Gray', 1950)" class="bg-black text-white px-3 py-1 rounded-xl text-xs font-bold">+</button>
+            </div>
+        </div>
+
+        <!-- Позиція 3 -->
+        <div class="bg-white p-3 rounded-2xl shadow-sm border flex flex-col justify-between" onclick="openProductModal('Hoodie Vintage Brown', 2300, 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=800', 'Худі в трендовому шоколадному/коричневому кольорі з ефектом виварювання (vintage wash). Має спущену лінію плеча та злегка вкорочену довжину за канонами сучасного gorpcore стилю. Щільний трикотаж без начосу (петля), ідеально на весну та літо.')">
+            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400" alt="Hoodie Vintage Brown" class="w-full h-32 object-cover rounded-xl mb-2">
+            <div>
+                <h3 class="font-bold text-sm">Vintage Brown</h3>
+                <p class="text-xs text-gray-400 line-clamp-2">Ефект виварювання, шоколадний колір</p>
+            </div>
+            <div class="flex justify-between items-center mt-2" onclick="event.stopPropagation();">
+                <span class="font-black text-sm text-indigo-600">2,300 ₴</span>
+                <button onclick="addToCart('Hoodie Vintage Brown', 2300)" class="bg-black text-white px-3 py-1 rounded-xl text-xs font-bold">+</button>
+            </div>
+        </div>
+
+        <!-- Позиція 4 -->
+        <div class="bg-white p-3 rounded-2xl shadow-sm border flex flex-col justify-between" onclick="openProductModal('Hoodie Zip Graphic', 2600, 'https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=800', 'Зіп-худі (на блискавці) з унікальним кастомним графічним принтом на спині, виконаним методом шовкотрафаретного друку (не тріскається). Якісна металева фурнітура YKK, вільний крій кокон, щільна тканина трьохнитка.')">
+            <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400" alt="Hoodie Zip Graphic" class="w-full h-32 object-cover rounded-xl mb-2">
+            <div>
+                <h3 class="font-bold text-sm">Zip Graphic Black</h3>
+                <p class="text-xs text-gray-400 line-clamp-2">Металева блискавка, стрітвеар принт</p>
+            </div>
+            <div class="flex justify-between items-center mt-2" onclick="event.stopPropagation();">
+                <span class="font-black text-sm text-indigo-600">2,600 ₴</span>
+                <button onclick="addToCart('Hoodie Zip Graphic', 2600)" class="bg-black text-white px-3 py-1 rounded-xl text-xs font-bold">+</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- ДИНАМІЧНЕ МОДАЛЬНЕ ВІКНО ТОВАРУ (Приховане за замовчуванням) -->
+    <div id="product-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" onclick="closeProductModal()">
+        <div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[90vh]" onclick="event.stopPropagation();">
+            <!-- Кнопка закриття поп-апу -->
+            <div class="relative w-full h-64 bg-gray-100">
+                <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                <button onclick="closeProductModal()" class="absolute top-4 right-4 bg-black/50 text-white w-8 h-8 rounded-full flex items-center justify-center font-bold text-lg backdrop-blur-sm">&times;</button>
+            </div>
+            <!-- Опис та інфо -->
+            <div class="p-6 flex flex-col justify-between overflow-y-auto flex-1">
+                <div>
+                    <h2 id="modal-title" class="text-xl font-black mb-1">Назва товару</h2>
+                    <div id="modal-price" class="text-lg font-extrabold text-indigo-600 mb-4">0 ₴</div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Про товар:</p>
+                    <p id="modal-desc" class="text-sm text-gray-600 leading-relaxed">Детальний опис товару буде підвантажуватися сюди...</p>
+                </div>
+                <!-- Кнопка дії всередині модалки -->
+                <div class="mt-6">
+                    <button id="modal-add-btn" class="w-full bg-black text-white py-3 rounded-2xl font-bold text-sm uppercase tracking-wide shadow-md">Додати в кошик</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ВІКНО ШІ АСИСТЕНТА -->
+    <div id="ai-chat-window" class="fixed bottom-20 left-4 right-4 bg-white rounded-2xl shadow-2xl border z-50 hidden flex flex-col h-80">
+        <div class="p-3 bg-indigo-600 text-white rounded-t-2xl flex justify-between items-center">
+            <span class="text-xs font-bold">🤖 ШІ Консультант магазину</span>
+            <button onclick="toggleAiChat()" class="text-white font-bold text-sm">&times;</button>
+        </div>
+        <div id="ai-messages" class="p-3 overflow-y-auto flex-1 text-xs space-y-2 bg-gray-50">
+            <div class="bg-indigo-100 text-indigo-900 p-2 rounded-xl max-w-[85%]">Привіт! Я твій помічник. Можеш запитати мене про будь-яку річ в нашому асортименті!</div>
+        </div>
+        <div class="p-2 border-t flex gap-1 bg-white rounded-b-2xl">
+            <input id="ai-input" type="text" placeholder="Запитати асистента..." class="w-full border rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:border-indigo-600">
+            <button onclick="sendToAi()" class="bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold">-></button>
+        </div>
+    </div>
+
+    <!-- НИЖНЯ ПАНЕЛЬ: Кошик -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white border-t p-4 shadow-lg z-40 flex justify-between items-center">
+        <div>
+            <p class="text-xs text-gray-400">Усього в кошику:</p>
+            <p id="cart-count" class="font-bold text-sm text-gray-800">0 товарів</p>
+        </div>
+        <button onclick="checkout()" class="bg-black text-white px-6 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider">
+            Оформити (<span id="cart-total">0</span> ₴)
+        </button>
+    </div>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand();
+
+        let cart = [];
+
+        function switchTab(tab) {
+            if (tab === 'sneakers') {
+                document.getElementById('content-sneakers').classList.remove('hidden');
+                document.getElementById('content-hoodies').classList.add('hidden');
+                document.getElementById('tab-sneakers').classList.add('tab-active');
+                document.getElementById('tab-hoodies').classList.remove('tab-active');
+            } else {
+                document.getElementById('content-sneakers').classList.add('hidden');
+                document.getElementById('content-hoodies').classList.remove('hidden');
+                document.getElementById('tab-sneakers').classList.remove('tab-active');
+                document.getElementById('tab-hoodies').classList.add('tab-active');
+            }
+        }
+
+        // МОДАЛЬНЕ ВІКНО: Відкрити
+        function openProductModal(name, price, imgUrl, description) {
+            document.getElementById('modal-img').src = imgUrl;
+            document.getElementById('modal-img').alt = name;
+            document.getElementById('modal-title').innerText = name;
+            document.getElementById('modal-price').innerText = `${price.toLocaleString()} ₴`;
+            document.getElementById('modal-desc').innerText = description;
+            
+            // Налаштовуємо клік для кнопки "Додати в кошик" всередині поп-апу
+            let addBtn = document.getElementById('modal-add-btn');
+            addBtn.onclick = function() {
+                addToCart(name, price);
+                closeProductModal();
+            };
+
+            document.getElementById('product-modal').classList.remove('hidden');
+        }
+
+        // МОДАЛЬНЕ ВІКНО: Закрити
+        function closeProductModal() {
+            document.getElementById('product-modal').classList.add('hidden');
+        }
+
+        function addToCart(name, price) {
+            cart.push({ name: name, price: price });
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            document.getElementById('cart-count').innerText = `${cart.length} товарів`;
+            let total = cart.reduce((sum, item) => sum + item.price, 0);
+            document.getElementById('cart-total').innerText = total.toLocaleString();
+        }
+
+        function toggleAiChat() {
+            let chat = document.getElementById('ai-chat-window');
+            chat.classList.toggle('hidden');
+        }
+
+        function sendToAi() {
+            let input = document.getElementById('ai-input');
+            let text = input.value.trim();
+            if (!text) return;
+
+            let messagesContainer = document.getElementById('ai-messages');
+            messagesContainer.innerHTML += `<div class="bg-gray-200 text-gray-800 p-2 rounded-xl max-w-[85%] ml-auto text-right">${text}</div>`;
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            tg.sendData(JSON.stringify({
+                action: "ai_request",
+                prompt: text
+            }));
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                alert("Кошик порожній!");
+                return;
+            }
+            tg.sendData(JSON.stringify({
+                action: "checkout",
+                items: cart,
+                total: cart.reduce((sum, item) => sum + item.price, 0)
+            }));
+        }
+    </script>
+</body>
+</html>
